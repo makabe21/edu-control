@@ -4,21 +4,78 @@ services:
 
   mysql:
     image: mysql:8
-
     container_name: educontrol-mysql
-
     restart: always
-
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: educontrol
-
     ports:
       - "3306:3306"
-
     volumes:
       - mysql_data:/var/lib/mysql
       - ./services/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: educontrol-phpmyadmin
+    restart: always
+    depends_on:
+      - mysql
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "8080:80"
+
+  auth-api:
+    build: ./services/auth-api
+    container_name: educontrol-auth-api
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - "8000:8000"
+
+  rest-api:
+    build: ./services/rest-api
+    container_name: educontrol-rest-api
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - "8001:8001"
+
+  graphql-api:
+    build: ./services/graphql-api
+    container_name: educontrol-graphql-api
+    restart: always
+    depends_on:
+      - mysql
+    ports:
+      - "8002:8002"
+
+  gateway:
+    build: ./services/gateway
+    container_name: educontrol-gateway
+    restart: always
+    depends_on:
+      - auth-api
+      - rest-api
+      - graphql-api
+    ports:
+     - "80:80"
+    volumes:
+     - ./frontend:/usr/share/nginx/html
+
+  frontend:
+    build: ./frontend
+    container_name: educontrol-frontend
+    restart: always
+    depends_on:
+      - gateway
+    ports:
+      - "3000:80"
 
 volumes:
   mysql_data:

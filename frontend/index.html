@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduControl</title>
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+  <h1>EduControl</h1>
+
+  <section>
+    <h2>Login</h2>
+    <input id="email" type="email" placeholder="Correo">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button onclick="login()">Ingresar</button>
+    <p id="loginMsg"></p>
+  </section>
+
+  <section>
+    <h2>Crear Curso</h2>
+    <input id="nombre" type="text" placeholder="Nombre del curso">
+    <input id="descripcion" type="text" placeholder="Descripción">
+    <input id="cupo" type="number" placeholder="Cupo">
+    <button onclick="crearCurso()">Guardar curso</button>
+  </section>
+
+  <section>
+    <h2>Cursos REST</h2>
+    <button onclick="listarCursos()">Cargar cursos</button>
+    <ul id="listaCursos"></ul>
+  </section>
+
+  <section>
+    <h2>Cursos GraphQL</h2>
+    <button onclick="listarCursosGraphQL()">Consultar GraphQL</button>
+    <ul id="listaGraphQL"></ul>
+  </section>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
