@@ -2,23 +2,51 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Login - EduControl</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduControl - Login</title>
+
+  <link rel="stylesheet" href="/style.css?v=9">
 </head>
-<body>
 
-  <section class="login-container">
+<body class="login-page">
+
+  <div class="login-card">
+
+    <img
+      src="logo.png"
+      alt="Universidad Panamericana"
+      class="logo"
+    >
+
     <h1>EduControl</h1>
-    <h2>Iniciar Sesión</h2>
 
-    <input id="email" type="email" placeholder="Correo">
-    <input id="password" type="password" placeholder="Contraseña">
+    <p class="subtitle">
+      Universidad Panamericana
+      <br>
+      Proyecto Final - Programación III
+    </p>
 
-    <button onclick="login()">Ingresar</button>
+    <input
+      id="email"
+      type="email"
+      placeholder="Correo institucional"
+    >
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Contraseña"
+    >
+
+    <button onclick="login()">
+      Ingresar
+    </button>
 
     <p id="loginMsg"></p>
-  </section>
 
-  <script src="app.js?v=4"></script>
+  </div>
+
+  <script src="/app.js?v=9"></script>
+
 </body>
 </html>

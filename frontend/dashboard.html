@@ -2,35 +2,76 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Dashboard - EduControl</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestión de Cursos - EduControl</title>
+  <link rel="stylesheet" href="/style.css?v=9">
 </head>
-<body onload="verificarSesion(); listarCursos();">
 
-  <h1>Panel de Cursos - EduControl</h1>
+<body class="dashboard-page" onload="verificarSesion(); listarCursos();">
 
-  <button onclick="logout()">Cerrar sesión</button>
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" alt="UPANA">
+      <div>
+        <h1>EduControl</h1>
+        <p>Sistema de Gestión de Cursos</p>
+      </div>
+    </div>
 
-  <section>
-    <h2>Crear Curso</h2>
-    <input id="nombre" type="text" placeholder="Nombre del curso">
-    <input id="descripcion" type="text" placeholder="Descripción">
-    <input id="cupo" type="number" placeholder="Cupo">
-    <button onclick="crearCurso()">Guardar curso</button>
-  </section>
+    <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+  </header>
 
-  <section>
-    <h2>Cursos REST</h2>
-    <button onclick="listarCursos()">Cargar cursos</button>
-    <ul id="listaCursos"></ul>
-  </section>
+  <main class="dashboard-container">
 
-  <section>
-    <h2>Cursos GraphQL</h2>
-    <button onclick="listarCursosGraphQL()">Consultar GraphQL</button>
-    <ul id="listaGraphQL"></ul>
-  </section>
+    <section class="stats-grid">
+      <div class="stat-card">
+        <h3>Cursos registrados</h3>
+        <p id="totalCursos">0</p>
+      </div>
 
-  <script src="app.js?v=4"></script>
+      <div class="stat-card">
+        <h3>Usuario activo</h3>
+        <p>Administrador</p>
+      </div>
+
+      <div class="stat-card">
+        <h3>Estado del sistema</h3>
+        <p>Activo</p>
+      </div>
+    </section>
+
+    <section class="course-card">
+      <h2>Crear nuevo curso</h2>
+
+      <div class="form-grid">
+        <input id="nombre" type="text" placeholder="Nombre del curso">
+        <input id="descripcion" type="text" placeholder="Descripción del curso">
+        <input id="cupo" type="number" placeholder="Cupo">
+      </div>
+
+      <button class="primary-btn" onclick="crearCurso()">Crear curso</button>
+    </section>
+
+    <section class="course-card">
+      <div class="section-header">
+        <h2>Cursos registrados</h2>
+        <button class="secondary-btn" onclick="listarCursos()">Actualizar REST</button>
+      </div>
+
+      <ul id="listaCursos" class="course-list"></ul>
+    </section>
+
+    <section class="course-card">
+      <div class="section-header">
+        <h2>Consulta GraphQL</h2>
+        <button class="secondary-btn" onclick="listarCursosGraphQL()">Consultar GraphQL</button>
+      </div>
+
+      <ul id="listaGraphQL" class="course-list"></ul>
+    </section>
+
+  </main>
+
+ <script src="/app.js?v=9"></script>
 </body>
 </html>
