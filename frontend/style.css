@@ -290,3 +290,19 @@ li {
         grid-template-columns: 1fr;
     }
 }
+.inscripcion-grupo {
+    align-items: flex-start;
+}
+
+.alumnos-lista {
+    margin-top: 10px;
+    padding-left: 0;
+}
+
+.alumnos-lista li {
+    background: white;
+    margin: 6px 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #333;
+}

@@ -16,3 +16,15 @@ class CursoResponse(CursoBase):
 
     class Config:
         from_attributes = True
+class InscripcionCreate(BaseModel):
+    usuario_id: int
+    curso_id: int
+
+
+class InscripcionResponse(BaseModel):
+    id: int
+    usuario_id: int
+    curso_id: int
+
+    class Config:
+        from_attributes = True

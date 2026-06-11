@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from ..database import SessionLocal
 from ..models import Curso
 from ..schemas import CursoCreate, CursoResponse
+from ..security import verify_token
 
 
 router = APIRouter(
@@ -41,7 +42,8 @@ def obtener_curso(curso_id: int, db: Session = Depends(get_db)):
 @router.post("/", response_model=CursoResponse)
 def crear_curso(
     curso: CursoCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario=Depends(verify_token)
 ):
     nuevo_curso = Curso(
         nombre=curso.nombre,
@@ -60,7 +62,8 @@ def crear_curso(
 def actualizar_curso(
     curso_id: int,
     datos: CursoCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario=Depends(verify_token)
 ):
     curso = db.query(Curso).filter(
         Curso.id == curso_id
@@ -85,7 +88,8 @@ def actualizar_curso(
 @router.delete("/{curso_id}")
 def eliminar_curso(
     curso_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario=Depends(verify_token)
 ):
     curso = db.query(Curso).filter(
         Curso.id == curso_id

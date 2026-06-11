@@ -48,6 +48,6 @@ INSERT INTO usuarios(
 VALUES(
     'Administrador',
     'admin@educontrol.com',
-    '$2b$12$EjemploHashTemporal',
+    '$123456',
     'admin'
 );
